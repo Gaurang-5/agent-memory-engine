@@ -1,0 +1,188 @@
+{
+  "environment": {
+    "os": "Darwin",
+    "os_release": "27.2.0",
+    "architecture": "arm64",
+    "cpu": "Apple M3 Pro",
+    "logical_cpus": 11,
+    "python": "3.15.2",
+    "cmake": {
+      "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+      "ENABLE_SANITIZERS": "OFF",
+      "cxx_flags": "-O2 -g -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -Werror -UNDEBUG"
+    },
+    "server_sha256": "7c2dce8fb3c027f8b5cb08fa5099d998b590747522147ae01096561bbaefb0de"
+  },
+  "workload": {
+    "distribution": "synthetic, independent uniform [-1,1] coordinates, L2-normalized; float32 on wire",
+    "dimensions": 64,
+    "record_seed": 42,
+    "query_seed": 43,
+    "sizes": [
+      1000,
+      10000,
+      100000
+    ],
+    "queries_per_setting": 200,
+    "warmup_queries_per_setting": 20,
+    "top_k": 5,
+    "ef_search": [
+      32,
+      128,
+      256,
+      1024
+    ],
+    "hnsw_build": {
+      "backend": "hnswlib 0.8.0",
+      "M": 16,
+      "ef_construction": 100,
+      "graph_seed": 100
+    },
+    "namespace_count": 1,
+    "client_count": 1,
+    "persistence": false
+  },
+  "method": {
+    "corpus": "Each size uses a prefix of one corpus. Each record has a distinct ID, its embedding, and the ID as payload.",
+    "runs": "One fresh exact-only server then one fresh HNSW-enabled server at each size; identical insertion order.",
+    "load_seconds": "Sequential acknowledged inserts over TCP, including index maintenance when enabled. Corpus generation excluded.",
+    "latency": "Python vector_search request/response over TCP, including serialization and decoding. Warmups excluded. HNSW ef order shuffled per query.",
+    "recall": "Mean fraction of five exact-search keys recovered for the same held-out query. Exact search is the reference.",
+    "rss": "Server resident memory snapshots from ps, in MiB. Includes allocator and server overhead; excludes client memory.",
+    "scope": "One run per size on one machine; no model inference, disk sync, concurrency, or natural-language quality measurement."
+  },
+  "results": [
+    {
+      "records": 1000,
+      "exact_only": {
+        "load_seconds": 0.04896862499299459,
+        "server_rss_empty_mib": 1.875,
+        "server_rss_loaded_mib": 2.516,
+        "server_rss_after_queries_mib": 2.641,
+        "search": {
+          "exact": {
+            "p50_ms": 0.097771,
+            "p95_ms": 0.108792,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      "indexed": {
+        "load_seconds": 0.07223733299179003,
+        "server_rss_empty_mib": 1.875,
+        "server_rss_loaded_mib": 3.891,
+        "server_rss_after_queries_mib": 4.0,
+        "search": {
+          "hnsw_ef32": {
+            "p50_ms": 0.075104,
+            "p95_ms": 0.185209,
+            "recall_at_5": 0.964
+          },
+          "hnsw_ef128": {
+            "p50_ms": 0.10447899999999999,
+            "p95_ms": 0.460834,
+            "recall_at_5": 1.0
+          },
+          "hnsw_ef256": {
+            "p50_ms": 0.1258125,
+            "p95_ms": 0.307791,
+            "recall_at_5": 1.0
+          },
+          "hnsw_ef1024": {
+            "p50_ms": 0.19308350000000002,
+            "p95_ms": 0.44125,
+            "recall_at_5": 1.0
+          }
+        }
+      }
+    },
+    {
+      "records": 10000,
+      "exact_only": {
+        "load_seconds": 0.27393654198385775,
+        "server_rss_empty_mib": 1.875,
+        "server_rss_loaded_mib": 6.906,
+        "server_rss_after_queries_mib": 6.984,
+        "search": {
+          "exact": {
+            "p50_ms": 0.534896,
+            "p95_ms": 0.597625,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      "indexed": {
+        "load_seconds": 1.1731900409795344,
+        "server_rss_empty_mib": 1.875,
+        "server_rss_loaded_mib": 15.438,
+        "server_rss_after_queries_mib": 15.547,
+        "search": {
+          "hnsw_ef32": {
+            "p50_ms": 0.0852705,
+            "p95_ms": 0.095958,
+            "recall_at_5": 0.652
+          },
+          "hnsw_ef128": {
+            "p50_ms": 0.1480415,
+            "p95_ms": 0.164291,
+            "recall_at_5": 0.961
+          },
+          "hnsw_ef256": {
+            "p50_ms": 0.216542,
+            "p95_ms": 0.239375,
+            "recall_at_5": 0.998
+          },
+          "hnsw_ef1024": {
+            "p50_ms": 0.48150000000000004,
+            "p95_ms": 0.528583,
+            "recall_at_5": 1.0
+          }
+        }
+      }
+    },
+    {
+      "records": 100000,
+      "exact_only": {
+        "load_seconds": 2.905643040983705,
+        "server_rss_empty_mib": 1.875,
+        "server_rss_loaded_mib": 49.812,
+        "server_rss_after_queries_mib": 49.328,
+        "search": {
+          "exact": {
+            "p50_ms": 18.344853999999998,
+            "p95_ms": 20.569541,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      "indexed": {
+        "load_seconds": 26.325982541020494,
+        "server_rss_empty_mib": 1.875,
+        "server_rss_loaded_mib": 106.969,
+        "server_rss_after_queries_mib": 114.875,
+        "search": {
+          "hnsw_ef32": {
+            "p50_ms": 0.1465005,
+            "p95_ms": 0.203917,
+            "recall_at_5": 0.357
+          },
+          "hnsw_ef128": {
+            "p50_ms": 0.276104,
+            "p95_ms": 0.36775,
+            "recall_at_5": 0.686
+          },
+          "hnsw_ef256": {
+            "p50_ms": 0.44772900000000004,
+            "p95_ms": 0.608958,
+            "recall_at_5": 0.838
+          },
+          "hnsw_ef1024": {
+            "p50_ms": 1.529125,
+            "p95_ms": 1.810292,
+            "recall_at_5": 0.993
+          }
+        }
+      }
+    }
+  ]
+}

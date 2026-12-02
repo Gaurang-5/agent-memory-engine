@@ -1,0 +1,161 @@
+{
+  "environment": {
+    "os": "Darwin",
+    "os_release": "27.2.0",
+    "architecture": "arm64",
+    "cpu": "Apple M3 Pro",
+    "logical_cpus": 11,
+    "python": "3.15.2",
+    "cmake": {
+      "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+      "ENABLE_SANITIZERS": "OFF",
+      "cxx_flags": "-O2 -g -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -Werror -UNDEBUG"
+    },
+    "server_sha256": "b7b6ece3ec76f0ea42cc560782bebf2fcfc0a878ae5d6de19b94b5a1d040eeef"
+  },
+  "workload": {
+    "records": 100000,
+    "dimensions": 64,
+    "ef": 1024,
+    "top_k": 5,
+    "hnsw_build": {
+      "backend": "hnswlib 0.8.0",
+      "M": 16,
+      "ef_construction": 100,
+      "graph_seed": 100
+    },
+    "seed": 42,
+    "clients": [
+      1,
+      8,
+      32
+    ],
+    "operations_per_run": 6400,
+    "warmup_searches": 64
+  },
+  "method": [
+    "One fresh server per row, single synthetic namespace, seeded in identical order. Loading, warmup, and verification excluded.",
+    "Each connected client issues one synchronous request at a time; workers start together. Each gets equal numbers of shuffled blocks of nine searches and one update.",
+    "Every run uses the same queries, vectors and unique update targets. Concurrent execution order may differ.",
+    "Search returns five graph candidates; VSET replaces the embedding and payload of an existing memory. AOF-on fsyncs every successful write before acknowledging it.",
+    "Latency includes Python serialization, the localhost round trip, queueing and decoding. Percentiles pool individual operations of the same type. Throughput divides all completed operations by elapsed wall time.",
+    "All updated payloads are verified live. Durable runs also replay the log on a fresh server and verify every updated payload again.",
+    "One trial per configuration on one host. Closed-loop traffic, no pipelining, disk and filesystem caches uncontrolled, no model inference."
+  ],
+  "results": [
+    {
+      "clients": 1,
+      "seconds": 10.45399925,
+      "ops_per_sec": 612.2058981398912,
+      "search": {
+        "count": 5760,
+        "p50_ms": 1.5513335,
+        "p95_ms": 2.04,
+        "p99_ms": 2.203208
+      },
+      "write": {
+        "count": 640,
+        "p50_ms": 1.806958,
+        "p95_ms": 2.294417,
+        "p99_ms": 2.689292
+      },
+      "persistence": false
+    },
+    {
+      "clients": 1,
+      "seconds": 11.57052325,
+      "ops_per_sec": 553.1296953229837,
+      "search": {
+        "count": 5760,
+        "p50_ms": 1.708021,
+        "p95_ms": 2.245042,
+        "p99_ms": 2.774709
+      },
+      "write": {
+        "count": 640,
+        "p50_ms": 2.032208,
+        "p95_ms": 2.808208,
+        "p99_ms": 4.524875
+      },
+      "persistence": true,
+      "aof_growth_bytes": 221330,
+      "updates_verified_after_restart": 640
+    },
+    {
+      "clients": 8,
+      "seconds": 10.290613167,
+      "ops_per_sec": 621.9260112238558,
+      "search": {
+        "count": 5760,
+        "p50_ms": 11.1248545,
+        "p95_ms": 22.773791,
+        "p99_ms": 24.855875
+      },
+      "write": {
+        "count": 640,
+        "p50_ms": 11.388729,
+        "p95_ms": 22.783583,
+        "p99_ms": 25.889583
+      },
+      "persistence": true,
+      "aof_growth_bytes": 221330,
+      "updates_verified_after_restart": 640
+    },
+    {
+      "clients": 8,
+      "seconds": 9.887783833,
+      "ops_per_sec": 647.2633411179874,
+      "search": {
+        "count": 5760,
+        "p50_ms": 10.497334,
+        "p95_ms": 21.47225,
+        "p99_ms": 24.782334
+      },
+      "write": {
+        "count": 640,
+        "p50_ms": 10.714479,
+        "p95_ms": 21.604625,
+        "p99_ms": 25.954041
+      },
+      "persistence": false
+    },
+    {
+      "clients": 32,
+      "seconds": 9.356400583,
+      "ops_per_sec": 684.0237272042845,
+      "search": {
+        "count": 5760,
+        "p50_ms": 45.1599165,
+        "p95_ms": 48.3795,
+        "p99_ms": 91.186708
+      },
+      "write": {
+        "count": 640,
+        "p50_ms": 45.2775,
+        "p95_ms": 48.300625,
+        "p99_ms": 91.997916
+      },
+      "persistence": false
+    },
+    {
+      "clients": 32,
+      "seconds": 10.789451125,
+      "ops_per_sec": 593.1719719431048,
+      "search": {
+        "count": 5760,
+        "p50_ms": 52.024021,
+        "p95_ms": 58.019125,
+        "p99_ms": 106.655375
+      },
+      "write": {
+        "count": 640,
+        "p50_ms": 52.396875,
+        "p95_ms": 58.310583,
+        "p99_ms": 107.962667
+      },
+      "persistence": true,
+      "aof_growth_bytes": 221330,
+      "updates_verified_after_restart": 640
+    }
+  ]
+}

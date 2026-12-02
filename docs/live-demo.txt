@@ -1,0 +1,19 @@
+C++ Memory Engine for AI Agents
+Mode: Ollama (qwen3.5:2b)
+Memory from a previous run: I prefer short Python examples when studying TCP networking.
+Saved memory: study-style
+Tool: {"tool": "recall_memory", "arguments": {"query": "Python TCP networking preferences examples"}, "result": {"memories": [{"id": "study-style", "text": "I prefer short Python examples when studying TCP networking.", "score": 0.7647660117666845, "metadata": {"source": "explicit user preference"}}]}}
+Assistant: Based on your saved preferences, you prefer **short Python examples** when studying TCP networking.
+FAQ [cache hit]: TCP stands for **Transmission Control Protocol**. It is a reliable, connection-oriented protocol used to transfer data between devices on a network. Its key features include:
+
+*   **Reliability:** Ensures data is delivered correctly and in the correct order.
+*   **Flow Control:** Regulates the speed of data transmission to prevent overwhelming the receiver.
+*   **Error Correction:** Uses acknowledgments and retransmissions to fix lost or corrupted packets.
+FAQ [cache hit]: TCP stands for **Transmission Control Protocol**. It is a reliable, connection-oriented protocol used to transfer data between devices on a network. Its key features include:
+
+*   **Reliability:** Ensures data is delivered correctly and in the correct order.
+*   **Flow Control:** Regulates the speed of data transmission to prevent overwhelming the receiver.
+*   **Error Correction:** Uses acknowledgments and retransmissions to fix lost or corrupted packets.
+Cache counters: {"hits": 2, "misses": 0, "bypasses": 0, "model_calls": 0, "rejected_candidates": 0}
+New client session recalled: I prefer short Python examples when studying TCP networking.
+Run again with the same AOF to verify memory survives a server restart.

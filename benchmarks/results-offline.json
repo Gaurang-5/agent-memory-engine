@@ -1,0 +1,134 @@
+{
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python": "3.15.2"
+  },
+  "limitations": [
+    "Single-process localhost run; not a production or concurrent-load benchmark.",
+    "Vector workload is synthetic; persistence is disabled during latency measurement.",
+    "Semantic/cache datasets are tiny hand-written fixtures, not general accuracy estimates.",
+    "No LLM is called; cache hits count potentially avoided calls, not measured token savings."
+  ],
+  "vector_search": {
+    "vectors": 1000,
+    "dimensions": 64,
+    "queries": 50,
+    "top_k": 5,
+    "recall_at_5": 1.0,
+    "insert_seconds": 0.05484608400729485,
+    "latency_ms": {
+      "p50": 0.14387498958967626,
+      "p95": 0.23712500114925206,
+      "p99": 0.36387500585988164
+    }
+  },
+  "memory_retrieval": {
+    "embedder": "lexical-hash-v1:256",
+    "top1_accuracy": 0.8333333333333334,
+    "cases": [
+      {
+        "question": "Which protocol provides reliable ordered delivery?",
+        "expected": "tcp",
+        "actual": "tcp",
+        "correct": true
+      },
+      {
+        "question": "Which protocol sends unreliable datagrams?",
+        "expected": "udp",
+        "actual": "udp",
+        "correct": true
+      },
+      {
+        "question": "How are cached entries removed after a deadline?",
+        "expected": "ttl",
+        "actual": "ttl",
+        "correct": true
+      },
+      {
+        "question": "What tree uses rotations to stay balanced?",
+        "expected": "avl",
+        "actual": "tcp",
+        "correct": false
+      },
+      {
+        "question": "What kind of code examples does the student prefer?",
+        "expected": "style",
+        "actual": "style",
+        "correct": true
+      },
+      {
+        "question": "How can saved data survive a server restart?",
+        "expected": "persistence",
+        "actual": "persistence",
+        "correct": true
+      }
+    ]
+  },
+  "cache": {
+    "threshold": 0.95,
+    "cases": [
+      {
+        "original": "Explain TCP briefly",
+        "query": "Briefly explain TCP",
+        "should_hit": true,
+        "hit": true,
+        "score": 1.0
+      },
+      {
+        "original": "What is a cache TTL?",
+        "query": "What does time to live mean in caching?",
+        "should_hit": true,
+        "hit": false,
+        "score": null
+      },
+      {
+        "original": "Describe reliable network delivery",
+        "query": "Explain reliable data transmission",
+        "should_hit": true,
+        "hit": false,
+        "score": null
+      },
+      {
+        "original": "Enable access for 10 users",
+        "query": "Do not enable access for 10 users",
+        "should_hit": false,
+        "hit": false,
+        "score": null
+      },
+      {
+        "original": "Store data for 30 days",
+        "query": "Store data for 300 days",
+        "should_hit": false,
+        "hit": false,
+        "score": null
+      },
+      {
+        "original": "Explain TCP",
+        "query": "Explain UDP",
+        "should_hit": false,
+        "hit": false,
+        "score": null
+      },
+      {
+        "original": "What is a binary tree?",
+        "query": "What is a binary file?",
+        "should_hit": false,
+        "hit": false,
+        "score": null
+      },
+      {
+        "original": "How do I save my data?",
+        "query": "How do I delete my data?",
+        "should_hit": false,
+        "hit": false,
+        "score": null
+      }
+    ],
+    "hits": 1,
+    "incorrect_hits": 0,
+    "incorrect_fraction_of_hits": 0.0,
+    "positive_pair_hit_rate": 0.3333333333333333,
+    "potential_calls_avoided": 1,
+    "total_requests": 8
+  }
+}

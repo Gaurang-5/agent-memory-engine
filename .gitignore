@@ -1,0 +1,10 @@
+/build/
+/build-sanitize/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+/data/
+*.egg-info/
+/.venv/
+/.archify/
